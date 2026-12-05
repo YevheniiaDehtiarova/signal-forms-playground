@@ -1,0 +1,102 @@
+<div class="layout">
+  <form class="card" [formGroup]="profileForm" (ngSubmit)="onSubmit()" novalidate>
+    <h2>Profile (Reactive Forms — legacy)</h2>
+
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input id="fullName" formControlName="fullName" />
+      @if (profileForm.controls.fullName.touched && profileForm.controls.fullName.errors; as e) {
+        @if (e['required']) { <p class="error">Name is required</p> }
+        @if (e['minlength']) { <p class="error">At least 2 characters</p> }
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (profileForm.controls.email.pending) {
+        <p class="hint">Checking availability…</p>
+      }
+      @if (profileForm.controls.email.touched && profileForm.controls.email.errors; as e) {
+        @if (e['required']) { <p class="error">Email is required</p> }
+        @if (e['email']) { <p class="error">Enter a valid email</p> }
+        @if (e['emailTaken']) { <p class="error">This email is already registered</p> }
+      }
+      <p class="hint">Try admin&#64;test.com to see the async error</p>
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" formControlName="country">
+        <option value="">Select a country</option>
+        @for (c of countries; track c.code) {
+          <option [value]="c.code">{{ c.name }}</option>
+        }
+      </select>
+      @if (profileForm.controls.country.touched && profileForm.controls.country.invalid) {
+        <p class="error">Country is required</p>
+      }
+    </div>
+
+    <fieldset formGroupName="passwords" class="field">
+      <legend>Password</legend>
+      <input type="password" placeholder="Password" formControlName="password" />
+      <input type="password" placeholder="Confirm password" formControlName="confirmPassword" />
+      @if (profileForm.controls.passwords.controls.password.touched &&
+           profileForm.controls.passwords.controls.password.hasError('minlength')) {
+        <p class="error">At least 8 characters</p>
+      }
+      @if (profileForm.controls.passwords.controls.confirmPassword.touched &&
+           profileForm.controls.passwords.hasError('passwordsMismatch')) {
+        <p class="error">Passwords do not match</p>
+      }
+    </fieldset>
+
+    <div class="field" formArrayName="phones">
+      <label>Phones</label>
+      @for (phone of phones.controls; track phone; let i = $index) {
+        <div class="row">
+          <input [formControlName]="i" placeholder="+43 660 1234567" />
+          @if (phones.length > 1) {
+            <button type="button" class="secondary" (click)="removePhone(i)">✕</button>
+          }
+        </div>
+        @if (phone.touched && phone.invalid) {
+          <p class="error">Enter a valid phone number</p>
+        }
+      }
+      <button type="button" class="secondary" (click)="addPhone()">+ Add phone</button>
+    </div>
+
+    <label class="inline field">
+      <input type="checkbox" formControlName="newsletter" />
+      Subscribe to newsletter
+    </label>
+
+    <div class="field">
+      <label for="frequency">Frequency (enabled only with newsletter)</label>
+      <select id="frequency" formControlName="frequency">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+
+    <button type="submit">Save profile</button>
+  </form>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <table class="state">
+      <tr><td>status</td><td>{{ profileForm.status }}</td></tr>
+      <tr><td>dirty</td><td>{{ profileForm.dirty }}</td></tr>
+      <tr><td>touched</td><td>{{ profileForm.touched }}</td></tr>
+    </table>
+    <p class="hint">getRawValue():</p>
+    <pre>{{ profileForm.getRawValue() | json }}</pre>
+    @if (submitted(); as data) {
+      <p class="hint">Submitted:</p>
+      <pre>{{ data | json }}</pre>
+    }
+  </section>
+</div>

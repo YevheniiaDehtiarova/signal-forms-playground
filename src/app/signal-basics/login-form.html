@@ -1,0 +1,55 @@
+<div class="layout">
+  <form class="card" (submit)="onSubmit($event)" novalidate>
+    <h2>Login (Signal Forms)</h2>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formField]="loginForm.email" />
+      @if (loginForm.email().touched() && loginForm.email().invalid()) {
+        @for (err of loginForm.email().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" [formField]="loginForm.password" />
+      @if (loginForm.password().touched() && loginForm.password().invalid()) {
+        @for (err of loginForm.password().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <label class="inline field">
+      <input type="checkbox" [formField]="loginForm.rememberMe" />
+      Remember me
+    </label>
+
+    <div class="row">
+      <button type="submit" [disabled]="loginForm().invalid()">Log in</button>
+      <button type="button" class="secondary" (click)="fillDemo()">Fill demo data</button>
+    </div>
+
+    @if (submitted(); as data) {
+      <p class="hint">Submitted:</p>
+      <pre>{{ data | json }}</pre>
+    }
+  </form>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <table class="state">
+      <tr><td>form valid()</td><td>{{ loginForm().valid() }}</td></tr>
+      <tr><td>form dirty()</td><td>{{ loginForm().dirty() }}</td></tr>
+      <tr><td>form touched()</td><td>{{ loginForm().touched() }}</td></tr>
+      <tr><td>email pending()</td><td>{{ loginForm.email().pending() }}</td></tr>
+      <tr><td>email errors()</td><td>{{ loginForm.email().errors().length }}</td></tr>
+      <tr><td>password errors()</td><td>{{ loginForm.password().errors().length }}</td></tr>
+    </table>
+
+    <p class="hint">loginModel() — the model signal itself:</p>
+    <pre>{{ loginModel() | json }}</pre>
+  </section>
+</div>

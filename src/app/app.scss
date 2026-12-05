@@ -1,0 +1,21 @@
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: 1rem 1.5rem;
+  background: #1f2937;
+  color: #fff;
+
+  h1 { font-size: 1.1rem; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  a {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    &.active, &:hover { background: #374151; color: #fff; }
+  }
+}
+
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }

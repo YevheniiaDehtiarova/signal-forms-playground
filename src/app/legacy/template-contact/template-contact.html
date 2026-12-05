@@ -1,0 +1,94 @@
+<div class="layout">
+  <form class="card" #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
+    <h2>Contact (Template-driven — legacy)</h2>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" [(ngModel)]="name" #nameCtrl="ngModel" required minlength="2" />
+      @if (nameCtrl.touched && nameCtrl.errors; as e) {
+        @if (e['required']) { <p class="error">Name is required</p> }
+        @if (e['minlength']) { <p class="error">At least 2 characters</p> }
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" [(ngModel)]="email" #emailCtrl="ngModel" required email />
+      @if (emailCtrl.touched && emailCtrl.errors; as e) {
+        @if (e['required']) { <p class="error">Email is required</p> }
+        @if (e['email']) { <p class="error">Enter a valid email</p> }
+      }
+    </div>
+
+    <div class="field">
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic" [(ngModel)]="topic" #topicCtrl="ngModel" required>
+        <option value="">Select a topic</option>
+        @for (t of topics; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      @if (topicCtrl.touched && topicCtrl.invalid) {
+        <p class="error">Please choose a topic</p>
+      }
+    </div>
+
+    <div class="field">
+      <label>Preferred contact method</label>
+      <div class="row">
+        <label class="inline">
+          <input type="radio" name="contactMethod" value="email" [(ngModel)]="contactMethod" /> Email
+        </label>
+        <label class="inline">
+          <input type="radio" name="contactMethod" value="phone" [(ngModel)]="contactMethod" /> Phone
+        </label>
+      </div>
+    </div>
+
+    @if (contactMethod() === 'phone') {
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" [(ngModel)]="phone" #phoneCtrl="ngModel" required />
+        @if (phoneCtrl.touched && phoneCtrl.invalid) {
+          <p class="error">Phone is required when contact method is phone</p>
+        }
+      </div>
+    }
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" [(ngModel)]="message" #msgCtrl="ngModel"
+                required minlength="20"></textarea>
+      <p class="hint">{{ message().length }} / 20+ characters</p>
+      @if (msgCtrl.touched && msgCtrl.errors; as e) {
+        @if (e['required']) { <p class="error">Message is required</p> }
+        @if (e['minlength']) { <p class="error">At least 20 characters</p> }
+      }
+    </div>
+
+    <label class="inline field">
+      <input type="checkbox" name="agree" [(ngModel)]="agree" #agreeCtrl="ngModel" required />
+      I agree to the privacy policy
+    </label>
+    @if (agreeCtrl.touched && agreeCtrl.invalid) {
+      <p class="error">You must agree</p>
+    }
+
+    <button type="submit">Send</button>
+  </form>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <table class="state">
+      <tr><td>valid</td><td>{{ f.valid }}</td></tr>
+      <tr><td>dirty</td><td>{{ f.dirty }}</td></tr>
+      <tr><td>touched</td><td>{{ f.touched }}</td></tr>
+    </table>
+    <p class="hint">f.value:</p>
+    <pre>{{ f.value | json }}</pre>
+    @if (submitted(); as data) {
+      <p class="hint">Submitted:</p>
+      <pre>{{ data | json }}</pre>
+    }
+  </section>
+</div>

@@ -1,0 +1,85 @@
+<div class="layout">
+  <form class="card">
+    <h2>Contact (Signal Forms — migrated)</h2>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" [formField]="contactForm.name" />
+      @if (contactForm.name().touched() && contactForm.name().invalid()) {
+        @for (err of contactForm.name().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formField]="contactForm.email" />
+      @if (contactForm.email().touched() && contactForm.email().invalid()) {
+        @for (err of contactForm.email().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="topic">Topic</label>
+      <select id="topic" [formField]="contactForm.topic">
+        <option value="">Select a topic</option>
+        @for (t of topics; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      @if (contactForm.topic().touched() && contactForm.topic().invalid()) {
+        @for (err of contactForm.topic().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label>Preferred contact method</label>
+      <div class="row">
+        <label class="inline">
+          <input type="radio" value="email" [formField]="contactForm.contactMethod" /> Email
+        </label>
+        <label class="inline">
+          <input type="radio" value="phone" [formField]="contactForm.contactMethod" /> Phone
+        </label>
+      </div>
+    </div>
+
+    @if (contactForm.contactMethod().value() === 'phone') {
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" [formField]="contactForm.phone" />
+        @if (contactForm.phone().touched() && contactForm.phone().invalid()) {
+          @for (err of contactForm.phone().errors(); track err.kind) {
+            <p class="error">{{ err.message }}</p>
+          }
+        }
+      </div>
+    }
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" [formField]="contactForm.message"></textarea>
+      <p class="hint">{{ contactForm.message().value().length }} / 20+ characters</p>
+      @if (contactForm.message().touched() && contactForm.message().invalid()) {
+        @for (err of contactForm.message().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <label class="inline field">
+      <input type="checkbox" [formField]="contactForm.agree" />
+      I agree to the privacy policy
+    </label>
+    @if (contactForm.agree().touched() && contactForm.agree().invalid()) {
+      @for (err of contactForm.agree().errors(); track err.kind) {
+        <p class="error">{{ err.message }}</p>
+      }
+    }
+  </form>
+</div>
