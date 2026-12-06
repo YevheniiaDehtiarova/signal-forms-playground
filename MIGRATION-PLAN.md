@@ -26,7 +26,7 @@ Branch `feat/contact-api-grid`.
 - [x] 5.1 Install `json-server`, add `db.json` with an empty `contacts` list and an `npm run api` script
 - [x] 5.2 Add `provideHttpClient()` to `app.config.ts`
 - [x] 5.3 Create `ContactService` with `add()` (POST)
-- [ ] 5.4 Call it from `submission.action`, disable the button while `submitting()`
+- [x] 5.4 Call it from `submission.action`, disable the button while `submitting()`
 - [ ] 5.5 Show a server error in the form and keep the typed data if the POST fails
 
 ## Step 6 — show saved records in AG Grid

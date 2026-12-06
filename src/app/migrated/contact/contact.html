@@ -82,7 +82,7 @@
       }
     }
 
-    <button type="submit">Send</button>
+    <button type="submit" [disabled]="contactForm().submitting()">Send</button>
   </form>
 
   <section class="card">

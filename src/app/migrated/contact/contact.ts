@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 
-import { ContactData } from './contact.model';
+import { firstValueFrom } from 'rxjs';
+import { ContactData, SavedContact } from './contact.model';
+import { ContactService } from './contact.service';
 
 // kept as a constant so the form can be reset to it after submit
 const INITIAL_CONTACT: ContactData = {
@@ -21,11 +23,13 @@ const INITIAL_CONTACT: ContactData = {
   templateUrl: './contact.html',
 })
 export class Contact {
+  private readonly contactService = inject(ContactService);
+
   protected readonly topics = ['General question', 'Bug report', 'Job offer'];
 
   // single source of truth for all form data
   protected readonly contactModel = signal<ContactData>(INITIAL_CONTACT);
-  protected readonly submitted = signal<ContactData | null>(null);
+  protected readonly submitted = signal<SavedContact | null>(null);
 
   protected readonly contactForm = form(this.contactModel, (path)=> {
     required(path.name, {message: 'name is required'});
@@ -44,7 +48,9 @@ export class Contact {
     submission: {
       // runs only when the form is valid
       action: async (field) => {
-        this.submitted.set(field().value());
+        // the form stays in submitting() until this promise settles
+        const saved = await firstValueFrom(this.contactService.add(field().value()));
+        this.submitted.set(saved);
         // sets the initial value back and clears touched/dirty
         field().reset(INITIAL_CONTACT);
       },
