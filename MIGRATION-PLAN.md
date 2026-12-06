@@ -27,7 +27,7 @@ Branch `feat/contact-api-grid`.
 - [x] 5.2 Add `provideHttpClient()` to `app.config.ts`
 - [x] 5.3 Create `ContactService` with `add()` (POST)
 - [x] 5.4 Call it from `submission.action`, disable the button while `submitting()`
-- [ ] 5.5 Show a server error in the form and keep the typed data if the POST fails
+- [x] 5.5 Show a server error in the form and keep the typed data if the POST fails
 
 ## Step 6 — show saved records in AG Grid
 - [ ] 6.1 Install `ag-grid-community` and `ag-grid-angular` (check Angular 22 support first)

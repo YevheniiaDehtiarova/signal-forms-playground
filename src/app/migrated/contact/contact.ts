@@ -30,6 +30,8 @@ export class Contact {
   // single source of truth for all form data
   protected readonly contactModel = signal<ContactData>(INITIAL_CONTACT);
   protected readonly submitted = signal<SavedContact | null>(null);
+  // not a form error: that would keep the form invalid and block a retry
+  protected readonly serverError = signal<string | null>(null);
 
   protected readonly contactForm = form(this.contactModel, (path)=> {
     required(path.name, {message: 'name is required'});
@@ -49,10 +51,16 @@ export class Contact {
       // runs only when the form is valid
       action: async (field) => {
         // the form stays in submitting() until this promise settles
-        const saved = await firstValueFrom(this.contactService.add(field().value()));
-        this.submitted.set(saved);
-        // sets the initial value back and clears touched/dirty
-        field().reset(INITIAL_CONTACT);
+        this.serverError.set(null);
+        try {
+          const saved = await firstValueFrom(this.contactService.add(field().value()));
+          this.submitted.set(saved);
+          // sets the initial value back and clears touched/dirty
+          field().reset(INITIAL_CONTACT);
+        } catch {
+          // no reset here, so the typed data stays
+          this.serverError.set('Could not send the message. Please try again.');
+        }
       },
     },
   });

@@ -82,6 +82,10 @@
       }
     }
 
+    @if (serverError(); as message) {
+      <p class="error" role="alert">{{ message }}</p>
+    }
+
     <button type="submit" [disabled]="contactForm().submitting()">Send</button>
   </form>
 
