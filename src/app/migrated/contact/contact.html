@@ -1,5 +1,5 @@
 <div class="layout">
-  <form class="card">
+  <form class="card" [formRoot]="contactForm">
     <h2>Contact (Signal Forms — migrated)</h2>
 
     <div class="field">
@@ -81,5 +81,22 @@
         <p class="error">{{ err.message }}</p>
       }
     }
+
+    <button type="submit">Send</button>
   </form>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <table class="state">
+      <tr><td>valid</td><td>{{ contactForm().valid() }}</td></tr>
+      <tr><td>dirty</td><td>{{ contactForm().dirty() }}</td></tr>
+      <tr><td>touched</td><td>{{ contactForm().touched() }}</td></tr>
+    </table>
+    <p class="hint">contactModel():</p>
+    <pre>{{ contactModel() | json }}</pre>
+    @if (submitted(); as data) {
+      <p class="hint">Submitted:</p>
+      <pre>{{ data | json }}</pre>
+    }
+  </section>
 </div>

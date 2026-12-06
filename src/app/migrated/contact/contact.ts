@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { form, FormField, minLength, required } from '@angular/forms/signals';
+import { JsonPipe } from '@angular/common';
+import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 
 type ContactMethod = 'email' | 'phone';
 
@@ -26,7 +27,7 @@ const INITIAL_CONTACT: ContactData = {
 
 @Component({
   selector: 'app-contact',
-  imports: [FormField],
+  imports: [FormField, FormRoot, JsonPipe],
   templateUrl: './contact.html',
 })
 export class Contact {
@@ -34,10 +35,13 @@ export class Contact {
 
   // single source of truth for all form data
   protected readonly contactModel = signal<ContactData>(INITIAL_CONTACT);
+  protected readonly submitted = signal<ContactData | null>(null);
+
   protected readonly contactForm = form(this.contactModel, (path)=> {
     required(path.name, {message: 'name is required'});
     minLength(path.name, 3, {message: 'minimun 3 symbolss'});
     required(path.email, {message: 'Email is required ,enter valid email'});
+    email(path.email, {message: 'Enter a valid email'});
     required(path.topic, {message: 'please choose a topic'});
     required(path.message, {message: 'message is required'});
     minLength(path.message,20, { message: ' at least 20 characters'});
@@ -46,5 +50,14 @@ export class Contact {
   message: 'Phone is required',
   when: ({ valueOf }) => valueOf(path.contactMethod) === 'phone',
 });
+  }, {
+    submission: {
+      // runs only when the form is valid
+      action: async (field) => {
+        this.submitted.set(field().value());
+        // sets the initial value back and clears touched/dirty
+        field().reset(INITIAL_CONTACT);
+      },
+    },
   });
 }
