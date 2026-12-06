@@ -2,17 +2,7 @@ import { Component, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
 import { email, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals';
 
-type ContactMethod = 'email' | 'phone';
-
-interface ContactData {
-  name: string;
-  email: string;
-  topic: string;
-  contactMethod: ContactMethod;
-  phone: string;
-  message: string;
-  agree: boolean;
-}
+import { ContactData } from './contact.model';
 
 // kept as a constant so the form can be reset to it after submit
 const INITIAL_CONTACT: ContactData = {
