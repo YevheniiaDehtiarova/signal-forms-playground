@@ -30,7 +30,7 @@ Branch `feat/contact-api-grid`.
 - [x] 5.5 Show a server error in the form and keep the typed data if the POST fails
 
 ## Step 6 — show saved records in AG Grid
-- [ ] 6.1 Install `ag-grid-community` and `ag-grid-angular` (check Angular 22 support first)
-- [ ] 6.2 Load records with `httpResource` (GET), handle loading and error states
-- [ ] 6.3 Show them in the grid with sorting and filtering
-- [ ] 6.4 Refresh the grid after a successful submit
+- [x] 6.1 Install `ag-grid-community` and `ag-grid-angular` (check Angular 22 support first)
+- [x] 6.2 Load records with `httpResource` (GET), handle loading and error states
+- [x] 6.3 Show them in the grid with sorting and filtering
+- [x] 6.4 Refresh the grid after a successful submit

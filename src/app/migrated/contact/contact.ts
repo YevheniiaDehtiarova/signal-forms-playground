@@ -55,6 +55,8 @@ export class Contact {
         try {
           const saved = await firstValueFrom(this.contactService.add(field().value()));
           this.submitted.set(saved);
+          // the grid reads the same resource from the root service, so it updates itself
+          this.contactService.contacts.reload();
           // sets the initial value back and clears touched/dirty
           field().reset(INITIAL_CONTACT);
         } catch {
