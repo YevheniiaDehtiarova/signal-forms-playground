@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./migrated/contact/contact').then((m) => m.Contact),
   },
   {
+    path: 'migrated/profile',
+    loadComponent: () => import('./migrated/profile/profile').then((m) => m.Profile),
+  },
+  {
     path: 'migrated/contacts',
     loadComponent: () => import('./migrated/contact/contact-list').then((m) => m.ContactList),
   },

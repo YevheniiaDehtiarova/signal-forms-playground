@@ -12,12 +12,12 @@ Create `src/app/migrated/contact/contact.ts` + `.html`, add route `migrated/cont
 
 ## Step 3 — migrate the reactive profile form (together)
 Create `src/app/migrated/profile/`, add route `migrated/profile`.
-- FormBuilder -> model signal + `form()`
-- passwordsMatch group validator -> `validate()` + `valueOf()`
-- FormArray phones -> array in the model + `applyEach()`
-- async "email taken" -> async validation in the schema
-- `valueChanges` enable/disable -> `disabled()` rule
-- `statusChanges` + `markForCheck()` -> delete, not needed
+- [x] FormBuilder -> model signal + `form()`
+- [x] passwordsMatch group validator -> `validate()` + `valueOf()`
+- [x] FormArray phones -> array in the model + `applyEach()`
+- [x] async "email taken" -> async validation in the schema (`validateAsync()` + `resource`)
+- [x] `valueChanges` enable/disable -> `disabled()` rule
+- [x] `statusChanges` + `markForCheck()` -> delete, not needed
 
 ## Step 4 (bonus) — Vitest tests for both versions
 

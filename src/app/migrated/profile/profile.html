@@ -1,0 +1,117 @@
+<div class="layout">
+  <form class="card" [formRoot]="profileForm">
+    <h2>Profile (Signal Forms — migrated)</h2>
+
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input id="fullName" [formField]="profileForm.fullName" />
+      @if (profileForm.fullName().touched() && profileForm.fullName().invalid()) {
+        @for (err of profileForm.fullName().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" [formField]="profileForm.email" />
+      @if (profileForm.email().pending()) {
+        <p class="hint">Checking availability…</p>
+      }
+      @if (profileForm.email().touched() && profileForm.email().invalid()) {
+        @for (err of profileForm.email().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+      <p class="hint">Try admin&#64;test.com to see the async error</p>
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" [formField]="profileForm.country">
+        <option value="">Select a country</option>
+        @for (c of countries; track c.code) {
+          <option [value]="c.code">{{ c.name }}</option>
+        }
+      </select>
+      @if (profileForm.country().touched() && profileForm.country().invalid()) {
+        @for (err of profileForm.country().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </div>
+
+    <fieldset class="field">
+      <legend>Password</legend>
+      <input type="password" placeholder="Password" [formField]="profileForm.passwords.password" />
+      @if (profileForm.passwords.password().touched() && profileForm.passwords.password().invalid()) {
+        @for (err of profileForm.passwords.password().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+      <input
+        type="password"
+        placeholder="Confirm password"
+        [formField]="profileForm.passwords.confirmPassword"
+      />
+      @if (
+        profileForm.passwords.confirmPassword().touched() &&
+        profileForm.passwords.confirmPassword().invalid()
+      ) {
+        @for (err of profileForm.passwords.confirmPassword().errors(); track err.kind) {
+          <p class="error">{{ err.message }}</p>
+        }
+      }
+    </fieldset>
+
+    <div class="field">
+      <label>Phones</label>
+      @for (phone of profileForm.phones; track phone; let i = $index) {
+        <div class="row">
+          <input [formField]="phone" placeholder="+43 660 1234567" />
+          @if (profileForm.phones.length > 1) {
+            <button type="button" class="secondary" (click)="removePhone(i)">✕</button>
+          }
+        </div>
+        @if (phone().touched() && phone().invalid()) {
+          @for (err of phone().errors(); track err.kind) {
+            <p class="error">{{ err.message }}</p>
+          }
+        }
+      }
+      <button type="button" class="secondary" (click)="addPhone()">+ Add phone</button>
+    </div>
+
+    <label class="inline field">
+      <input type="checkbox" [formField]="profileForm.newsletter" />
+      Subscribe to newsletter
+    </label>
+
+    <div class="field">
+      <label for="frequency">Frequency (enabled only with newsletter)</label>
+      <select id="frequency" [formField]="profileForm.frequency">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="profileForm().submitting()">Save profile</button>
+  </form>
+
+  <section class="card">
+    <h2>Live state</h2>
+    <table class="state">
+      <tr><td>valid</td><td>{{ profileForm().valid() }}</td></tr>
+      <tr><td>pending</td><td>{{ profileForm().pending() }}</td></tr>
+      <tr><td>dirty</td><td>{{ profileForm().dirty() }}</td></tr>
+      <tr><td>touched</td><td>{{ profileForm().touched() }}</td></tr>
+    </table>
+    <p class="hint">model:</p>
+    <pre>{{ profileModel() | json }}</pre>
+    @if (submitted(); as data) {
+      <p class="hint">Submitted:</p>
+      <pre>{{ data | json }}</pre>
+    }
+  </section>
+</div>
