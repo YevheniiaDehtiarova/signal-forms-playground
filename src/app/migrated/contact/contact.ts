@@ -34,16 +34,16 @@ export class Contact {
   protected readonly serverError = signal<string | null>(null);
 
   protected readonly contactForm = form(this.contactModel, (path)=> {
-    required(path.name, {message: 'name is required'});
-    minLength(path.name, 3, {message: 'minimun 3 symbolss'});
-    required(path.email, {message: 'Email is required ,enter valid email'});
+    required(path.name, {message: 'Name is required'});
+    minLength(path.name, 2, {message: 'At least 2 characters'});
+    required(path.email, {message: 'Email is required'});
     email(path.email, {message: 'Enter a valid email'});
-    required(path.topic, {message: 'please choose a topic'});
-    required(path.message, {message: 'message is required'});
-    minLength(path.message,20, { message: ' at least 20 characters'});
-    required( path.agree, {message: 'you must agree'});
+    required(path.topic, {message: 'Please choose a topic'});
+    required(path.message, {message: 'Message is required'});
+    minLength(path.message,20, { message: 'At least 20 characters'});
+    required( path.agree, {message: 'You must agree'});
     required(path.phone, {
-  message: 'Phone is required',
+  message: 'Phone is required when contact method is phone',
   when: ({ valueOf }) => valueOf(path.contactMethod) === 'phone',
 });
   }, {
