@@ -113,10 +113,12 @@ export class Profile {
     },
     {
       submission: {
-        // runs only when the form is valid
+        // runs only when every validator has passed
         action: async (field) => {
           this.submitted.set(field().value());
         },
+        // by default a pending async check does not block submit; 'none' makes it block
+        ignoreValidators: 'none',
       },
     },
   );
