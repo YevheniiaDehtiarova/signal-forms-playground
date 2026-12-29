@@ -15,3 +15,14 @@
     />
   </div>
 }
+
+@if (pendingDelete(); as contact) {
+  <app-confirm-dialog
+    title="Delete contact"
+    [message]="'Delete the contact “' + contact.name + '”? This cannot be undone.'"
+    [busy]="deleting()"
+    [error]="deleteError()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+}

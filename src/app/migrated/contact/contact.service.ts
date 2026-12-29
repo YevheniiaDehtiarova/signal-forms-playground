@@ -17,4 +17,8 @@ export class ContactService {
   add(contact: ContactData): Observable<SavedContact> {
     return this.http.post<SavedContact>(CONTACTS_URL, contact);
   }
+
+  remove(id: string): Observable<void> {
+    return this.http.delete<void>(`${CONTACTS_URL}/${id}`);
+  }
 }
