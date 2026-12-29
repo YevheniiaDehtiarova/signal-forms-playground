@@ -23,6 +23,9 @@ describe('ContactList: delete', () => {
     HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
       this.open = true;
     };
+    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+      this.open = false;
+    };
   });
 
   async function setup() {
@@ -44,10 +47,12 @@ describe('ContactList: delete', () => {
       expect(button).not.toBeNull();
       return button!;
     });
+    // a real click focuses the button, click() in jsdom does not
+    rowButton.focus();
     rowButton.click();
     TestBed.tick();
 
-    return { http, query };
+    return { http, query, rowButton };
   }
 
   afterEach(() => TestBed.inject(HttpTestingController).verify());
@@ -59,6 +64,27 @@ describe('ContactList: delete', () => {
     TestBed.tick();
 
     expect(query('dialog')).toBeNull();
+  });
+
+  it('returns focus to the Delete button after cancelling', async () => {
+    const { query, rowButton } = await setup();
+    query('dialog .secondary')!.focus();
+
+    query('dialog .secondary')!.click();
+    TestBed.tick();
+
+    expect(document.activeElement).toBe(rowButton);
+  });
+
+  it('moves focus to the heading after deleting', async () => {
+    const { http, query } = await setup();
+
+    query('dialog .confirm')!.click();
+    http.expectOne(`${URL}/a1`).flush(null);
+    TestBed.tick();
+    http.expectOne(URL).flush([]);
+
+    expect(document.activeElement).toBe(query('h2'));
   });
 
   it('deletes once, then reloads the list and closes the dialog', async () => {

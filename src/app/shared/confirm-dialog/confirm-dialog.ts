@@ -1,4 +1,13 @@
-import { afterNextRender, Component, ElementRef, input, output, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 
 /**
  * A modal yes/no question. It only asks and reports the answer:
@@ -25,8 +34,21 @@ export class ConfirmDialog {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   constructor() {
+    let opener: HTMLElement | null = null;
+
     // showModal() needs the element to be in the DOM
-    afterNextRender(() => this.dialog().nativeElement.showModal());
+    afterNextRender(() => {
+      // remember it first: showModal() moves focus into the dialog
+      opener = document.activeElement as HTMLElement | null;
+      this.dialog().nativeElement.showModal();
+    });
+
+    // removing a dialog from the DOM does not give focus back, so do it here
+    inject(DestroyRef).onDestroy(() => {
+      // while the modal is open, everything outside it cannot be focused
+      this.dialog().nativeElement.close();
+      opener?.focus();
+    });
   }
 
   protected onEscape(event: Event): void {

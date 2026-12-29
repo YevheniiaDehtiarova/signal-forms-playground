@@ -1,4 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
 import { AllCommunityModule, ColDef, ModuleRegistry } from 'ag-grid-community';
 import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
@@ -17,6 +25,8 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 export class ContactList {
   private readonly contactService = inject(ContactService);
   protected readonly contacts = this.contactService.contacts;
+  private readonly injector = inject(Injector);
+  private readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');
 
   // the contact waiting for confirmation: null means the dialog is closed
   protected readonly pendingDelete = signal<SavedContact | null>(null);
@@ -76,6 +86,8 @@ export class ContactList {
         this.deleting.set(false);
         this.pendingDelete.set(null);
         this.contacts.reload();
+        // the row and its button are going away: once the dialog is removed, focus the heading
+        afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
       },
       error: () => {
         this.deleting.set(false);
