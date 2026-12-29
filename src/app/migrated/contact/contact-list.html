@@ -1,4 +1,4 @@
-<h2>Saved contacts</h2>
+<h2 #heading tabindex="-1">Saved contacts</h2>
 
 @if (contacts.error()) {
   <p>Could not load contacts.</p>
@@ -14,4 +14,15 @@
       [loading]="contacts.isLoading()"
     />
   </div>
+}
+
+@if (pendingDelete(); as contact) {
+  <app-confirm-dialog
+    title="Delete contact"
+    [message]="'Delete the contact “' + contact.name + '”? This cannot be undone.'"
+    [busy]="deleting()"
+    [error]="deleteError()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
 }

@@ -1,0 +1,18 @@
+<dialog #dialog aria-labelledby="confirm-dialog-title" (cancel)="onCancel($event)">
+  <h3 id="confirm-dialog-title">{{ title() }}</h3>
+  <p>{{ message() }}</p>
+
+  @if (error(); as text) {
+    <p class="error" role="alert">{{ text }}</p>
+  }
+
+  <div class="actions">
+    <!-- autofocus on Cancel: an accidental Enter must not delete anything -->
+    <button type="button" class="secondary" autofocus [disabled]="busy()" (click)="onCancel()">
+      Cancel
+    </button>
+    <button type="button" class="confirm" [disabled]="busy()" (click)="confirmed.emit()">
+      {{ busy() ? busyLabel() : confirmLabel() }}
+    </button>
+  </div>
+</dialog>
